@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # One-time setup of a fresh Oracle Cloud Ubuntu VM for MIRA. Run on the server as the `ubuntu` user:
-#   bash server-setup.sh <domain>
+#   bash server-setup.sh <domain> [old-domain ...]
+# Old domains, if given, permanently redirect to <domain>.
 # Installs Node 24 and Caddy (HTTPS with automatic Let's Encrypt certificates), opens ports 80/443 in the VM's own
 # firewall, adds swap, and installs the `mira` systemd service. Safe to run again.
 set -euo pipefail
-DOMAIN="${1:?usage: server-setup.sh <domain>}"
+DOMAIN="${1:?usage: server-setup.sh <domain> [old-domain ...]}"
+shift
+OLD_DOMAINS="$*"
 APP=/opt/mira
 
 echo "==> packages"
@@ -92,6 +95,10 @@ $DOMAIN {
 	}
 }
 CADDY
+for old in $OLD_DOMAINS; do
+  printf '\n%s {\n\tredir https://%s{uri} permanent\n}\n' "$old" "$DOMAIN" | sudo tee -a /etc/caddy/Caddyfile >/dev/null
+done
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
 sudo systemctl reload caddy || sudo systemctl restart caddy
 
 echo "==> done. Next: deploy the app with deploy/deploy.sh from your Mac."
