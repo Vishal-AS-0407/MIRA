@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart' show MediaType;
 
-const String kApiBase = String.fromEnvironment('API_BASE', defaultValue: 'https://130-210-105-243.sslip.io');
+const String kApiBase = String.fromEnvironment('API_BASE', defaultValue: 'https://mira.vishnansolutions.com');
 
 enum ApiErrorKind { network, timeout, server, client, unauthorized }
 
