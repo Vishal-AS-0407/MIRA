@@ -1,0 +1,12 @@
+# Splash screen config. The generated files are committed (android/app/src/main/res/drawable*, values*-v31,
+# ios/Runner/Assets.xcassets/Launch*, LaunchScreen.storyboard), so the app does not depend on the generator.
+# To regenerate after changing assets/branding/splash.png (from mobile/):
+#   flutter pub add --dev flutter_native_splash
+#   dart run flutter_native_splash:create --path=tool/flutter_native_splash.yaml
+#   flutter pub remove flutter_native_splash
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/branding/splash.png
+  android_12:
+    color: "#FFFFFF"
+    image: assets/branding/splash.png
