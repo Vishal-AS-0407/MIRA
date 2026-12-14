@@ -1,0 +1,96 @@
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# ---- Secrets and local config (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+key.properties
+*serviceAccount*.json
+*service-account*.json
+.claude/
+
+# ---- Node (root, server, web, demo-video) ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+dist/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# ---- Server runtime data ----
+server/uploads/
+
+# ---- Flutter / Dart ----
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/build-artifacts/
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+*.dill
+
+# ---- Android ----
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/captures/
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/**/gradle-wrapper.jar
+mobile/android/**/GeneratedPluginRegistrant.java
+mobile/android/.kotlin/
+
+# ---- iOS / Xcode ----
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/App.framework
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Flutter/app.flx
+mobile/ios/Flutter/app.zip
+mobile/ios/Flutter/flutter_assets/
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+mobile/ios/ServiceDefinitions.json
+**/xcuserdata/
+**/DerivedData/
+*.xcworkspace/xcuserdata/
+*.mode1v3
+*.mode2v3
+*.pbxuser
+*.perspectivev3
+
+# ---- Demo video: rendered and raw media (large, regenerable) ----
+demo-video/**/renders/
+demo-video/**/out/
+demo-video/**/raw/
+demo-video/**/voice_tmp/
+demo-video/**/*.mp4
+demo-video/**/*.mov
+demo-video/**/*.webm
+demo-video/**/*.wav
