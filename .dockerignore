@@ -1,0 +1,16 @@
+.git
+.claude
+**/node_modules
+**/.env
+**/.env.*
+!server/.env.example
+mobile
+docs
+scripts
+web/dist
+server/uploads
+B.jpg
+**/.DS_Store
+**/*.log
+Dockerfile
+.dockerignore
